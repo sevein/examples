@@ -1,0 +1,189 @@
+openapi: 3.0.3
+info:
+    title: OneOf ResultType Client Bug
+    description: Minimal reproduction for Goa HTTP client code generation around OneOf and ResultType.
+    version: 0.0.1
+servers:
+    - url: http://localhost:80
+      description: Default server for oneof-resulttype-client-bug
+paths:
+    /zoo/animals:
+        post:
+            tags:
+                - zoo
+            summary: create_animal zoo
+            operationId: zoo#create_animal
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/Animal'
+                        example:
+                            details:
+                                can_fly: true
+                                vocabulary_size: 3238153659641421619
+                            name: Quia sed temporibus autem.
+            responses:
+                "200":
+                    description: OK response.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/StoredAnimalCollection'
+                            example:
+                                - details:
+                                    favorite_park: Nobis voluptate est illum est.
+                                    plays_fetch: false
+                                  name: Quam repellendus ut libero ipsam explicabo iure.
+                                - details:
+                                    favorite_park: Nobis voluptate est illum est.
+                                    plays_fetch: false
+                                  name: Quam repellendus ut libero ipsam explicabo iure.
+                                - details:
+                                    favorite_park: Nobis voluptate est illum est.
+                                    plays_fetch: false
+                                  name: Quam repellendus ut libero ipsam explicabo iure.
+components:
+    schemas:
+        Animal:
+            type: object
+            properties:
+                details:
+                    type: object
+                    properties:
+                        type:
+                            type: string
+                            enum:
+                                - cat
+                                - dog
+                                - bird
+                                - fish
+                        value:
+                            anyOf:
+                                - $ref: '#/components/schemas/CatDetails'
+                                - $ref: '#/components/schemas/DogDetails'
+                                - $ref: '#/components/schemas/BirdDetails'
+                                - $ref: '#/components/schemas/FishDetails'
+                    example:
+                        water_type: Eum officia et ut et esse assumenda.
+                    required:
+                        - type
+                        - value
+                name:
+                    type: string
+                    example: Repellendus cupiditate ullam iure nihil unde voluptas.
+            example:
+                details:
+                    favorite_spot: Reiciendis quia ipsa dolores vel odio et.
+                    lives_left: 27556404339538184
+                name: Itaque nesciunt excepturi.
+            required:
+                - name
+        BirdDetails:
+            type: object
+            properties:
+                can_fly:
+                    type: boolean
+                    example: true
+                vocabulary_size:
+                    type: integer
+                    example: 792039175604133030
+                    format: int64
+            example:
+                can_fly: false
+                vocabulary_size: 3468293561906831683
+            required:
+                - can_fly
+                - vocabulary_size
+        CatDetails:
+            type: object
+            properties:
+                favorite_spot:
+                    type: string
+                    example: Ut sint quia omnis omnis officiis.
+                lives_left:
+                    type: integer
+                    example: 8256284078237582270
+                    format: int64
+            example:
+                favorite_spot: Facere sunt nihil dolorem tempora alias iure.
+                lives_left: 9110573543774901108
+            required:
+                - favorite_spot
+                - lives_left
+        DogDetails:
+            type: object
+            properties:
+                favorite_park:
+                    type: string
+                    example: Sit saepe et.
+                plays_fetch:
+                    type: boolean
+                    example: false
+            example:
+                favorite_park: Ea non.
+                plays_fetch: false
+            required:
+                - favorite_park
+                - plays_fetch
+        FishDetails:
+            type: object
+            properties:
+                water_type:
+                    type: string
+                    example: Quos rerum omnis commodi.
+            example:
+                water_type: Molestiae hic maxime ut doloribus voluptatem.
+            required:
+                - water_type
+        OneofResulttypeClientBugAnimal:
+            type: object
+            properties:
+                details:
+                    type: object
+                    properties:
+                        type:
+                            type: string
+                            enum:
+                                - cat
+                                - dog
+                                - bird
+                                - fish
+                        value:
+                            anyOf:
+                                - $ref: '#/components/schemas/CatDetails'
+                                - $ref: '#/components/schemas/DogDetails'
+                                - $ref: '#/components/schemas/BirdDetails'
+                                - $ref: '#/components/schemas/FishDetails'
+                    example:
+                        can_fly: false
+                        vocabulary_size: 6602214441454613466
+                    required:
+                        - type
+                        - value
+                name:
+                    type: string
+                    example: Totam est.
+            example:
+                details:
+                    can_fly: false
+                    vocabulary_size: 6602214441454613466
+                name: Est voluptas et eligendi et placeat non.
+            required:
+                - name
+        StoredAnimalCollection:
+            type: array
+            items:
+                $ref: '#/components/schemas/OneofResulttypeClientBugAnimal'
+            example:
+                - details:
+                    favorite_park: Nobis voluptate est illum est.
+                    plays_fetch: false
+                  name: Quam repellendus ut libero ipsam explicabo iure.
+                - details:
+                    favorite_park: Nobis voluptate est illum est.
+                    plays_fetch: false
+                  name: Quam repellendus ut libero ipsam explicabo iure.
+tags:
+    - name: zoo

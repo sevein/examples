@@ -1,0 +1,185 @@
+swagger: "2.0"
+info:
+    title: OneOf ResultType Client Bug
+    description: Minimal reproduction for Goa HTTP client code generation around OneOf and ResultType.
+    version: 0.0.1
+host: localhost:80
+consumes:
+    - application/json
+    - application/xml
+    - application/gob
+produces:
+    - application/json
+    - application/xml
+    - application/gob
+paths:
+    /zoo/animals:
+        post:
+            tags:
+                - zoo
+            summary: create_animal zoo
+            operationId: zoo#create_animal
+            parameters:
+                - name: create_animal_request_body
+                  in: body
+                  required: true
+                  schema:
+                    $ref: '#/definitions/Animal'
+                    required:
+                        - name
+            responses:
+                "200":
+                    description: OK response.
+                    schema:
+                        $ref: '#/definitions/ZooStoredAnimalResponseCollection'
+            schemes:
+                - http
+definitions:
+    Animal:
+        title: Animal
+        type: object
+        properties:
+            details:
+                type: object
+                properties:
+                    type:
+                        type: string
+                        enum:
+                            - cat
+                            - dog
+                            - bird
+                            - fish
+                    value:
+                        anyOf:
+                            - $ref: '#/definitions/CatDetails'
+                            - $ref: '#/definitions/DogDetails'
+                            - $ref: '#/definitions/BirdDetails'
+                            - $ref: '#/definitions/FishDetails'
+                example:
+                    can_fly: true
+                    vocabulary_size: 3238153659641421619
+                required:
+                    - type
+                    - value
+            name:
+                type: string
+                example: Maiores consequatur et tempora.
+        example:
+            details:
+                can_fly: true
+                vocabulary_size: 3238153659641421619
+            name: Quaerat sint eaque.
+        required:
+            - name
+    BirdDetails:
+        title: BirdDetails
+        type: object
+        properties:
+            can_fly:
+                type: boolean
+                example: false
+            vocabulary_size:
+                type: integer
+                example: 9037501710474903225
+                format: int64
+        example:
+            can_fly: true
+            vocabulary_size: 116486519473416337
+        required:
+            - can_fly
+            - vocabulary_size
+    CatDetails:
+        title: CatDetails
+        type: object
+        properties:
+            favorite_spot:
+                type: string
+                example: Harum numquam natus ea laboriosam ducimus.
+            lives_left:
+                type: integer
+                example: 5569912204598881998
+                format: int64
+        example:
+            favorite_spot: Neque inventore dolorem porro et laudantium eum.
+            lives_left: 1212329904296040167
+        required:
+            - favorite_spot
+            - lives_left
+    DogDetails:
+        title: DogDetails
+        type: object
+        properties:
+            favorite_park:
+                type: string
+                example: Cum et quod.
+            plays_fetch:
+                type: boolean
+                example: true
+        example:
+            favorite_park: Qui voluptate nam dolor eos.
+            plays_fetch: false
+        required:
+            - favorite_park
+            - plays_fetch
+    FishDetails:
+        title: FishDetails
+        type: object
+        properties:
+            water_type:
+                type: string
+                example: Et sunt neque sit quia.
+        example:
+            water_type: Sed sed reprehenderit veritatis.
+        required:
+            - water_type
+    StoredAnimalResponse:
+        title: 'Mediatype identifier: application/vnd.oneof-resulttype-client-bug.animal; view=default'
+        type: object
+        properties:
+            details:
+                type: object
+                properties:
+                    type:
+                        type: string
+                        enum:
+                            - cat
+                            - dog
+                            - bird
+                            - fish
+                    value:
+                        anyOf:
+                            - $ref: '#/definitions/CatDetails'
+                            - $ref: '#/definitions/DogDetails'
+                            - $ref: '#/definitions/BirdDetails'
+                            - $ref: '#/definitions/FishDetails'
+                example:
+                    can_fly: true
+                    vocabulary_size: 4551189938514650535
+                required:
+                    - type
+                    - value
+            name:
+                type: string
+                example: Libero culpa nisi sit.
+        description: StoredAnimalResponse result type (default view)
+        example:
+            details:
+                water_type: Eaque et perferendis et facilis.
+            name: Est voluptatem expedita molestiae doloremque accusantium vel.
+        required:
+            - name
+    ZooStoredAnimalResponseCollection:
+        title: 'Mediatype identifier: application/vnd.oneof-resulttype-client-bug.animal; type=collection; view=default'
+        type: array
+        items:
+            $ref: '#/definitions/StoredAnimalResponse'
+        description: create_animal_response_body is the result type for an array of StoredAnimalResponse (default view)
+        example:
+            - details:
+                favorite_park: Dolores dolorum dicta.
+                plays_fetch: false
+              name: Enim consectetur minima.
+            - details:
+                favorite_park: Dolores dolorum dicta.
+                plays_fetch: false
+              name: Enim consectetur minima.
