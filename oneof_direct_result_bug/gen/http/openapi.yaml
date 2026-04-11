@@ -28,110 +28,24 @@ paths:
                 "200":
                     description: OK response.
                     schema:
-                        $ref: '#/definitions/Animal'
-                        required:
-                            - name
-                            - id
+                        $ref: '#/definitions/OneofDirectResultBugAnimal'
             schemes:
                 - http
 definitions:
-    Animal:
-        title: Animal
+    OneofDirectResultBugAnimal:
+        title: 'Mediatype identifier: application/vnd.oneof-direct-result-bug.animal; view=default'
         type: object
         properties:
-            details:
-                type: object
-                properties:
-                    type:
-                        type: string
-                        enum:
-                            - cat
-                            - dog
-                            - bird
-                            - fish
-                    value:
-                        anyOf:
-                            - $ref: '#/definitions/CatDetails'
-                            - $ref: '#/definitions/DogDetails'
-                            - $ref: '#/definitions/BirdDetails'
-                            - $ref: '#/definitions/FishDetails'
-                example:
-                    water_type: Cum aspernatur incidunt vitae qui.
-                required:
-                    - type
-                    - value
             id:
                 type: string
-                example: Similique velit in et qui deleniti similique.
+                example: Eum commodi cum.
             name:
                 type: string
-                example: Autem saepe nesciunt dolores voluptatum voluptatem.
+                example: Et non sint fugit provident.
+        description: show_animal_response_body result type (default view)
         example:
-            details:
-                water_type: Cum aspernatur incidunt vitae qui.
-            id: Dolorem facilis incidunt consequatur repellat aut et.
-            name: Voluptas tenetur maxime nemo id atque.
+            id: Voluptas harum voluptas ut.
+            name: Incidunt vitae qui quis ad.
         required:
             - name
             - id
-    BirdDetails:
-        title: BirdDetails
-        type: object
-        properties:
-            can_fly:
-                type: boolean
-                example: false
-            vocabulary_size:
-                type: integer
-                example: 8472706806660914494
-                format: int64
-        example:
-            can_fly: false
-            vocabulary_size: 5320953906459099903
-        required:
-            - can_fly
-            - vocabulary_size
-    CatDetails:
-        title: CatDetails
-        type: object
-        properties:
-            favorite_spot:
-                type: string
-                example: Qui et iusto modi fugit.
-            lives_left:
-                type: integer
-                example: 4378137694019553339
-                format: int64
-        example:
-            favorite_spot: Quia dolores autem odio.
-            lives_left: 5718002114449348953
-        required:
-            - favorite_spot
-            - lives_left
-    DogDetails:
-        title: DogDetails
-        type: object
-        properties:
-            favorite_park:
-                type: string
-                example: Praesentium aut est.
-            plays_fetch:
-                type: boolean
-                example: false
-        example:
-            favorite_park: Perferendis porro.
-            plays_fetch: false
-        required:
-            - favorite_park
-            - plays_fetch
-    FishDetails:
-        title: FishDetails
-        type: object
-        properties:
-            water_type:
-                type: string
-                example: Eveniet nam quia nostrum perferendis.
-        example:
-            water_type: Aut autem odio quia quibusdam ex quibusdam.
-        required:
-            - water_type

@@ -4,6 +4,8 @@ go 1.24.2
 
 require goa.design/goa/v3 v3.25.3
 
+replace goa.design/goa/v3 => github.com/sevein/goa/v3 v3.0.7-0.20260411032954-1e5c84e36004
+
 require (
 	github.com/davecgh/go-spew v1.1.1 // indirect
 	github.com/dimfeld/httppath v0.0.0-20170720192232-ee938bf73598 // indirect

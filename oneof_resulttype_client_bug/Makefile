@@ -1,6 +1,6 @@
-GOA_VERSION := v3.25.3
 MODULE := goa.design/examples/oneof-resulttype-client-bug
-GOA := env GOWORK=off go run goa.design/goa/v3/cmd/goa@$(GOA_VERSION)
+# Run Goa through the module so go.mod's fork replacement is honored.
+GOA := env GOWORK=off go run goa.design/goa/v3/cmd/goa
 
 .PHONY: gen tidy build repro clean
 

@@ -19,23 +19,80 @@ paths:
                   required: true
                   schema:
                     type: string
-                    example: Cum repudiandae non.
-                  example: Id consequuntur est adipisci eum nisi.
+                    example: Facilis incidunt consequatur.
+                  example: Aut et exercitationem minus.
             responses:
                 "200":
                     description: OK response.
                     content:
                         application/json:
                             schema:
-                                $ref: '#/components/schemas/Animal'
+                                $ref: '#/components/schemas/OneofDirectResultBugAnimal'
                             example:
                                 details:
-                                    water_type: Cum aspernatur incidunt vitae qui.
-                                id: Consectetur aut aut ad.
-                                name: Ad tempore voluptas harum.
+                                    water_type: Repellat ad et quas.
+                                id: Fugiat neque dolores qui laudantium quo.
+                                name: Et provident.
 components:
     schemas:
-        Animal:
+        BirdDetails:
+            type: object
+            properties:
+                can_fly:
+                    type: boolean
+                    example: true
+                vocabulary_size:
+                    type: integer
+                    example: 6715423836894070983
+                    format: int64
+            example:
+                can_fly: true
+                vocabulary_size: 2121620024616232852
+            required:
+                - can_fly
+                - vocabulary_size
+        CatDetails:
+            type: object
+            properties:
+                favorite_spot:
+                    type: string
+                    example: Aut aut ad ex.
+                lives_left:
+                    type: integer
+                    example: 5302691599885740768
+                    format: int64
+            example:
+                favorite_spot: Nesciunt dolores voluptatum voluptatem aspernatur.
+                lives_left: 9140280830329227461
+            required:
+                - favorite_spot
+                - lives_left
+        DogDetails:
+            type: object
+            properties:
+                favorite_park:
+                    type: string
+                    example: Iusto modi fugit aut enim quia dolores.
+                plays_fetch:
+                    type: boolean
+                    example: false
+            example:
+                favorite_park: Numquam cupiditate praesentium.
+                plays_fetch: true
+            required:
+                - favorite_park
+                - plays_fetch
+        FishDetails:
+            type: object
+            properties:
+                water_type:
+                    type: string
+                    example: Impedit voluptatum ipsum recusandae adipisci iure.
+            example:
+                water_type: Nam quia nostrum perferendis qui aut.
+            required:
+                - water_type
+        OneofDirectResultBugAnimal:
             type: object
             properties:
                 details:
@@ -55,81 +112,25 @@ components:
                                 - $ref: '#/components/schemas/BirdDetails'
                                 - $ref: '#/components/schemas/FishDetails'
                     example:
-                        can_fly: true
-                        vocabulary_size: 6764195560058992265
+                        favorite_park: Quibusdam doloribus tempore.
+                        plays_fetch: false
                     required:
                         - type
                         - value
                 id:
                     type: string
-                    example: Ut veniam nam soluta repudiandae velit cupiditate.
+                    example: In et.
                 name:
                     type: string
-                    example: Impedit aut praesentium voluptatibus.
+                    example: Odio quia.
             example:
                 details:
-                    water_type: Commodi est dolor nihil provident voluptatum.
-                id: Repellendus earum.
-                name: Error facere.
+                    can_fly: true
+                    vocabulary_size: 6764195560058992265
+                id: Aut ut.
+                name: Deleniti similique qui voluptas tenetur maxime nemo.
             required:
                 - name
                 - id
-        BirdDetails:
-            type: object
-            properties:
-                can_fly:
-                    type: boolean
-                    example: false
-                vocabulary_size:
-                    type: integer
-                    example: 1827387968169283225
-                    format: int64
-            example:
-                can_fly: false
-                vocabulary_size: 2659609070635828687
-            required:
-                - can_fly
-                - vocabulary_size
-        CatDetails:
-            type: object
-            properties:
-                favorite_spot:
-                    type: string
-                    example: Minus nostrum et provident culpa voluptas.
-                lives_left:
-                    type: integer
-                    example: 6477741205042496971
-                    format: int64
-            example:
-                favorite_spot: Et quas doloremque fugiat neque dolores qui.
-                lives_left: 3717023463546303930
-            required:
-                - favorite_spot
-                - lives_left
-        DogDetails:
-            type: object
-            properties:
-                favorite_park:
-                    type: string
-                    example: Blanditiis vero tempora qui qui nemo.
-                plays_fetch:
-                    type: boolean
-                    example: true
-            example:
-                favorite_park: Quia ut in provident harum.
-                plays_fetch: false
-            required:
-                - favorite_park
-                - plays_fetch
-        FishDetails:
-            type: object
-            properties:
-                water_type:
-                    type: string
-                    example: At voluptate rerum rerum rerum at minima.
-            example:
-                water_type: Magni maiores deserunt voluptatem et dolores.
-            required:
-                - water_type
 tags:
     - name: zoo

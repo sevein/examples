@@ -62,8 +62,8 @@ paths:
                   required: true
                   schema:
                     type: string
-                    example: Amet et est.
-                  example: Velit occaecati.
+                    example: Nisi consequatur quo velit mollitia quos quisquam.
+                  example: Reprehenderit quasi rerum.
             responses:
                 "200":
                     description: OK response.
@@ -73,10 +73,10 @@ paths:
                                 $ref: '#/components/schemas/OneofResultProjectionBugAnimal'
                             example:
                                 details:
-                                    can_fly: false
-                                    vocabulary_size: 7327216104174371379
-                                id: Dignissimos voluptatem.
-                                name: Et assumenda tenetur natus et.
+                                    favorite_park: Voluptatum laborum quis voluptatem autem et est.
+                                    plays_fetch: false
+                                id: Dolorem atque.
+                                name: Quaerat vel doloribus explicabo.
 components:
     schemas:
         AnimalResponse:
@@ -84,14 +84,14 @@ components:
             properties:
                 id:
                     type: string
-                    example: Omnis dolores tempore atque quae.
+                    example: Repellat placeat voluptate eos.
                 name:
                     type: string
-                    example: Illo ut.
+                    example: Sequi dolores quos veniam expedita totam harum.
             description: AnimalResponse result type (default view)
             example:
-                id: Nemo sed.
-                name: Voluptas esse.
+                id: Et voluptatem natus necessitatibus rerum.
+                name: Velit omnis.
             required:
                 - name
                 - id
@@ -113,11 +113,11 @@ components:
                     example: true
                 vocabulary_size:
                     type: integer
-                    example: 1976150005687811843
+                    example: 8214746306573616386
                     format: int64
             example:
-                can_fly: false
-                vocabulary_size: 5638625878604038848
+                can_fly: true
+                vocabulary_size: 9011772761112228521
             required:
                 - can_fly
                 - vocabulary_size
@@ -126,14 +126,14 @@ components:
             properties:
                 favorite_spot:
                     type: string
-                    example: Qui incidunt.
+                    example: Ex eveniet sint assumenda ipsam eum velit.
                 lives_left:
                     type: integer
-                    example: 1676918611426006549
+                    example: 4696852929744618788
                     format: int64
             example:
-                favorite_spot: Veniam doloremque dolor aut dolores.
-                lives_left: 3243776559262498755
+                favorite_spot: Qui maiores vel dolor.
+                lives_left: 7820601964924525260
             required:
                 - favorite_spot
                 - lives_left
@@ -157,18 +157,18 @@ components:
                                 - $ref: '#/components/schemas/BirdDetails'
                                 - $ref: '#/components/schemas/FishDetails'
                     example:
-                        favorite_park: Ut omnis qui necessitatibus accusantium.
-                        plays_fetch: true
+                        water_type: Dignissimos voluptatem.
                     required:
                         - type
                         - value
                 name:
                     type: string
-                    example: Et autem vitae corrupti.
+                    example: Consequatur consequatur in.
             example:
                 details:
-                    water_type: Rerum nihil reiciendis adipisci.
-                name: Molestias voluptatum explicabo debitis dicta et.
+                    favorite_park: Ut omnis qui necessitatibus accusantium.
+                    plays_fetch: true
+                name: Iure ipsa nulla nihil.
             required:
                 - name
         CreateAnimalResult:
@@ -176,9 +176,9 @@ components:
             properties:
                 id:
                     type: string
-                    example: Odit provident aspernatur unde rerum.
+                    example: Laborum quia repudiandae quasi ut consequatur et.
             example:
-                id: Repellendus facere ratione nemo.
+                id: Dolorum voluptatibus.
             required:
                 - id
         DogDetails:
@@ -186,12 +186,12 @@ components:
             properties:
                 favorite_park:
                     type: string
-                    example: Iste quis commodi et sequi dolores quos.
+                    example: Illum facere labore.
                 plays_fetch:
                     type: boolean
                     example: true
             example:
-                favorite_park: Totam harum sequi.
+                favorite_park: Consectetur veniam et quia.
                 plays_fetch: true
             required:
                 - favorite_park
@@ -201,9 +201,9 @@ components:
             properties:
                 water_type:
                     type: string
-                    example: Omnis non et voluptatem natus.
+                    example: Harum ut.
             example:
-                water_type: Rerum a rerum consequatur.
+                water_type: Doloribus veritatis perferendis odit provident aspernatur unde.
             required:
                 - water_type
         OneofResultProjectionBugAnimal:
@@ -226,23 +226,23 @@ components:
                                 - $ref: '#/components/schemas/BirdDetails'
                                 - $ref: '#/components/schemas/FishDetails'
                     example:
-                        favorite_park: Necessitatibus nisi consequatur quo velit mollitia.
-                        plays_fetch: true
+                        favorite_spot: Quis dolorem modi a quia deserunt eos.
+                        lives_left: 7802551970868851002
                     required:
                         - type
                         - value
                 id:
                     type: string
-                    example: Et reprehenderit quasi rerum est quaerat vel.
+                    example: Aliquam et.
                 name:
                     type: string
-                    example: In veniam quasi iure ipsa nulla.
+                    example: Sint repellendus facere ratione nemo aspernatur.
             example:
                 details:
-                    can_fly: true
-                    vocabulary_size: 8715055700742449332
-                id: Voluptatem autem et est est et dolorem.
-                name: Explicabo voluptate.
+                    favorite_spot: Quis dolorem modi a quia deserunt eos.
+                    lives_left: 7802551970868851002
+                id: Sed iste quis commodi.
+                name: Doloremque dolor aut.
             required:
                 - name
                 - id
